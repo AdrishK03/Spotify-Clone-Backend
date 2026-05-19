@@ -66,6 +66,7 @@ npm run dev
 
 - `POST /api/auth/register` - register a new user
 - `POST /api/auth/login` - login user and set auth cookie
+- `POST /api/auth/logout` - clear the authentication cookie and logout
 - `GET /api/auth/user` - get currently authenticated user
 
 ### Music

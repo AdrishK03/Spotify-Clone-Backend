@@ -67,20 +67,29 @@ const loginUser = asyncHandler(async(req,res) =>{
         sameSite: "strict",
         maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     })
-    return res.status(200).json(
+    return (
         new ApiResponse(200,user,"User logged in successfully!")
     )
 })
 
+const logoutUser = asyncHandler(async (req, res) => {
+    res.clearCookie('accessToken', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        path: '/',
+    });
+
+    return (
+        new ApiResponse(200, null, 'User logged out successfully')
+    );
+});
+
 const getCurrentUser = asyncHandler(async(req,res) => {
 
-    return res.status(200).json(
-        new ApiResponse(
-            200,
-            req.user,
-            "Current user fetched successfully"
-        )
+    return (
+        new ApiResponse(200,req.user,"Current user fetched successfully")
     )
 })
 
-export { registerUser, loginUser, getCurrentUser }
+export { registerUser, loginUser, logoutUser, getCurrentUser }
